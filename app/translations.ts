@@ -225,4 +225,238 @@ export const translations = {
   },
 };
 
+export const skillsData = [
+  'JavaScript',
+  'React',
+  'React Native',
+  'Ruby on Rails',
+  'SQL',
+  'PostgreSQL',
+  'Ollama',
+  'Custom AI Model Development',
+  'Anthropic API',
+  'Local LLM Inference',
+  'Claude',
+  'GitHub',
+  'Git',
+  'TypeScript',
+  'Node.js',
+  'NestJS',
+  'React 18',
+  'Next.js',
+  'Drizzle ORM',
+  'Supabase',
+  'Firebase Firestore',
+  'Google Cloud Platform (Pub/Sub)',
+  'Firebase Admin SDK',
+  'Vercel CI/CD',
+  'Event-Driven Architecture',
+  'WebSockets/SSE',
+  'RESTful API Design',
+  'Microservices',
+  'Jest',
+  'DBeaver',
+] as const;
+
+export const experiencesData = {
+  en: [
+    {
+      title: 'Full Stack Software Engineer',
+      location: 'Miyagami · Amsterdam, Netherlands',
+      description: 'Architected a high-frequency trading engine capable of processing 10,000+ transactions/second using a NestJS monorepo architecture. Engineered real-time market data synchronization via TLS sockets and Server-Sent Events (SSE). Designed an event-driven system using Google Cloud Pub/Sub. Developed a Next.js 15 frontend utilizing React Query and Material-UI. Implemented advanced security protocols including JWT, Firebase MFA, and scope-based authorization. Built a custom AI model from scratch using Ollama for local LLM inference.',
+      date: '08/2024 - Present',
+      image: '/images/portfolio/miyagami.png',
+      images: ['/images/portfolio/miyagami.png', '/images/portfolio/miyagami1.png'],
+    },
+    {
+      title: 'Full-Stack Web Development Teacher',
+      location: 'Le Wagon · Amsterdam, Netherlands',
+      description: 'Teach fundamental programming concepts, including Ruby and database management, to aspiring developers. Providing personalized guidance, helping students overcome technical challenges in OOP, JavaScript, Ruby on Rails, and MVC architecture.',
+      date: '03/2024 - 07/2024',
+      image: '/images/portfolio/le wagon.png',
+      images: ['/images/portfolio/le wagon.png', '/images/portfolio/le wagon 1.png'],
+    },
+    {
+      title: 'Junior Software Developer',
+      location: 'Web Space · Amsterdam, Netherlands',
+      description: 'Developed web applications for diverse clients using React and Next.js. Applied UI/UX design principles to create intuitive and accessible user interfaces. Developed a cross-platform mobile application for a client using React Native, targeting both iOS and Android from a single codebase.',
+      date: '03/2024 - Present',
+    },
+    {
+      title: 'High School Professor of Biology',
+      location: 'XIV Belgrade Grammar School · Belgrade, Serbia',
+      description: 'Delivered engaging biology lectures to students, focusing on making complex scientific concepts accessible and practical.',
+      date: '02/2021 - 08/2021',
+      images: ['/images/portfolio/tacheratschool.png'],
+    },
+  ],
+  sr: [
+    {
+      title: 'Full Stack Software Engineer',
+      location: 'Miyagami · Amsterdam, Holandija',
+      description: 'Arhitektovala high-frequency trading engine sposoban za obradu 10,000+ transakcija/sekundi koristeći NestJS monorepo arhitekturu. Implementirala real-time sinhronizaciju tržišnih podataka preko TLS soketa i Server-Sent Events (SSE). Dizajnirala event-driven sistem koristeći Google Cloud Pub/Sub. Razvila Next.js 15 frontend sa React Query i Material-UI. Implementirala napredne sigurnosne protokole uključujući JWT, Firebase MFA i scope-based autorizaciju. Izgradila custom AI model od nule koristeći Ollama za lokalno LLM zaključivanje.',
+      date: '08/2024 - Trenutno',
+      image: '/images/portfolio/miyagami.png',
+      images: ['/images/portfolio/miyagami.png', '/images/portfolio/miyagami1.png'],
+    },
+    {
+      title: 'Predavač Full-Stack Web Developmenta',
+      location: 'Le Wagon · Amsterdam, Holandija',
+      description: 'Predajem fundamentalne koncepte programiranja, uključujući Ruby i upravljanje bazama podataka. Pružam personalizovano vođenje, pomažući studentima da prevaziđu tehničke izazove u OOP, JavaScript, Ruby on Rails i MVC arhitekturi.',
+      date: '03/2024 - 07/2024',
+      image: '/images/portfolio/le wagon.png',
+      images: ['/images/portfolio/le wagon.png', '/images/portfolio/le wagon 1.png'],
+    },
+    {
+      title: 'Junior Software Developer',
+      location: 'Web Space · Amsterdam, Holandija',
+      description: 'Razvijala web aplikacije za raznovrsne klijente koristeći React i Next.js. Primenjivala UI/UX principe dizajna za kreiranje intuitivnih i pristupačnih korisničkih interfejsa. Razvila cross-platform mobilnu aplikaciju koristeći React Native, za iOS i Android iz jednog codebase-a.',
+      date: '03/2024 - Trenutno',
+    },
+    {
+      title: 'Profesor biologije u srednjoj školi',
+      location: 'XIV beogradska gimnazija · Beograd, Srbija',
+      description: 'Držala angažovana predavanja iz biologije, fokusirajući se na činjenje složenih naučnih koncepata pristupačnim i praktičnim.',
+      date: '02/2021 - 08/2021',
+      images: ['/images/portfolio/tacheratschool.png'],
+    },
+  ],
+};
+
+export const educationData = {
+  en: [
+    {
+      title: 'AI Software Engineer',
+      location: 'Le Wagon · Amsterdam, Netherlands',
+      description: '9 week full-time intensive coding bootcamp focused on AI and software engineering.',
+      date: '01/2024 - 03/2024',
+      images: ['/images/Screenshot 2026-03-13 at 07.51.12.png'],
+    },
+    {
+      title: 'MSc Environment and Resource Management',
+      location: 'Vrije University Amsterdam',
+      description: 'GPA: 8.5/10',
+      date: '09/2021 - 07/2022',
+      images: ['/images/portfolio/vu1.png', '/images/portfolio/vu2.png', '/images/portfolio/vu3.png'],
+    },
+    {
+      title: 'MSc Environmental Policy',
+      location: 'University of Belgrade',
+      description: 'GPA: 10/10',
+      date: '10/2020 - 07/2021',
+    },
+    {
+      title: 'BSc Biology',
+      location: 'University of Belgrade',
+      description: 'GPA: 9.3/10',
+      date: '10/2016 - 07/2020',
+    },
+  ],
+  sr: [
+    {
+      title: 'AI Software Engineer',
+      location: 'Le Wagon · Amsterdam, Holandija',
+      description: '9-nedeljni intenzivni coding bootcamp fokusiran na AI i softversko inženjerstvo.',
+      date: '01/2024 - 03/2024',
+      images: ['/images/Screenshot 2026-03-13 at 07.51.12.png'],
+    },
+    {
+      title: 'MSc Upravljanje životnom sredinom i resursima',
+      location: 'Vrije Univerzitet Amsterdam',
+      description: 'Prosek: 8.5/10',
+      date: '09/2021 - 07/2022',
+      images: ['/images/portfolio/vu1.png', '/images/portfolio/vu2.png', '/images/portfolio/vu3.png'],
+    },
+    {
+      title: 'MSc Ekološka politika',
+      location: 'Univerzitet u Beogradu',
+      description: 'Prosek: 10/10',
+      date: '10/2020 - 07/2021',
+    },
+    {
+      title: 'BSc Biologija',
+      location: 'Univerzitet u Beogradu',
+      description: 'Prosek: 9.3/10',
+      date: '10/2016 - 07/2020',
+    },
+  ],
+};
+
+export const portfolioTranslations = {
+  en: {
+    nav: {
+      myStory: 'My Story',
+      portfolio: 'Portfolio',
+    },
+    hero: {
+      title: 'Nevena Pančić',
+      subtitle: 'Software Engineer',
+      description: 'Full-Stack Software Engineer focused on building high-frequency, real-time web applications. Specialist in the NestJS/Next.js ecosystem, with a background in designing event-driven microservices using GCP and PostgreSQL. From architecting engines and LLM models to mentoring junior developers, I deliver high-performance digital products that solve complex business challenges.',
+    },
+    experience: {
+      title: 'Experience',
+    },
+    skills: {
+      title: 'Skills',
+    },
+    education: {
+      title: 'Education',
+    },
+    languages: {
+      title: 'Languages',
+      items: [
+        { name: 'Serbian', level: 'Native', dots: 5 },
+        { name: 'English', level: 'Native', dots: 5 },
+        { name: 'Spanish', level: 'Proficient', dots: 4 },
+        { name: 'French', level: 'Advanced', dots: 3 },
+        { name: 'Italian', level: 'Intermediate', dots: 2 },
+        { name: 'Dutch', level: 'Beginner', dots: 1 },
+      ],
+    },
+    contact: {
+      title: 'Contact',
+      intro: 'Feel free to reach out to me directly at',
+      email: 'nevenapancic97@gmail.com',
+      phone: '+31638008669',
+    },
+  },
+  sr: {
+    nav: {
+      myStory: 'Moja Priča',
+      portfolio: 'Portfolio',
+    },
+    hero: {
+      title: 'Nevena Pančić',
+      subtitle: 'Software Engineer',
+      description: 'Full-Stack Software Engineer fokusirana na izgradnju high-frequency, real-time web aplikacija. Specijalista u NestJS/Next.js ekosistemu, sa iskustvom u dizajniranju event-driven mikroservisa koristeći GCP i PostgreSQL. Od arhitekture engine-a i LLM modela do mentorstva junior developera, isporučujem high-performance digitalne proizvode koji rešavaju složene poslovne izazove.',
+    },
+    experience: {
+      title: 'Iskustvo',
+    },
+    skills: {
+      title: 'Veštine',
+    },
+    education: {
+      title: 'Obrazovanje',
+    },
+    languages: {
+      title: 'Jezici',
+      items: [
+        { name: 'Srpski', level: 'Maternji', dots: 5 },
+        { name: 'Engleski', level: 'Maternji', dots: 5 },
+        { name: 'Španski', level: 'Napredni', dots: 4 },
+        { name: 'Francuski', level: 'Napredni', dots: 3 },
+        { name: 'Italijanski', level: 'Srednji', dots: 2 },
+        { name: 'Holandski', level: 'Početni', dots: 1 },
+      ],
+    },
+    contact: {
+      title: 'Kontakt',
+      intro: 'Slobodno me kontaktirajte direktno na',
+      email: 'nevenapancic97@gmail.com',
+      phone: '+31638008669',
+    },
+  },
+};
+
 export type Language = 'en' | 'sr';

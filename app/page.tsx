@@ -1,14 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { translations, Language } from './translations';
+import { translations, Language, portfolioTranslations, experiencesData, educationData, skillsData } from './translations';
+
+type ActiveView = 'story' | 'portfolio';
 
 export default function Home() {
   const [lang, setLang] = useState<Language>('en');
   const [activeChapter, setActiveChapter] = useState('');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeView, setActiveView] = useState<ActiveView>('story');
 
   const t = translations[lang];
+  const pt = portfolioTranslations[lang];
+  const experiences = experiencesData[lang];
+  const education = educationData[lang];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,6 +49,11 @@ export default function Home() {
     setLang(lang === 'en' ? 'sr' : 'en');
   };
 
+  const switchView = (view: ActiveView) => {
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <main>
       {/* Progress bar at top */}
@@ -50,28 +61,49 @@ export default function Home() {
         <div className="progress-fill" style={{ width: `${scrollProgress}%` }} />
       </div>
 
+      {/* Top Navigation */}
+      <nav className="top-nav">
+        <button
+          className={`nav-tab ${activeView === 'story' ? 'active' : ''}`}
+          onClick={() => switchView('story')}
+        >
+          {pt.nav.myStory}
+        </button>
+        <button
+          className={`nav-tab ${activeView === 'portfolio' ? 'active' : ''}`}
+          onClick={() => switchView('portfolio')}
+        >
+          {pt.nav.portfolio}
+        </button>
+      </nav>
+
       {/* Language toggle */}
       <button className="lang-toggle" onClick={toggleLanguage}>
         {lang === 'en' ? 'SR' : 'EN'}
       </button>
 
-      {/* Bottom navigation */}
-      <nav className="bottom-nav">
-        <div className="chapter-dots">
-          {t.chapters.map((chapter, index) => (
-            <button
-              key={chapter.id}
-              className={`chapter-dot ${activeChapter === chapter.id ? 'active' : ''}`}
-              onClick={() => scrollToChapter(chapter.id)}
-              title={chapter.title}
-            >
-              <span className="dot-number">{index + 1}</span>
-              <span className="dot-title">{chapter.title}</span>
-            </button>
-          ))}
-        </div>
-      </nav>
+      {/* Bottom navigation - only show for story view */}
+      {activeView === 'story' && (
+        <nav className="bottom-nav">
+          <div className="chapter-dots">
+            {t.chapters.map((chapter, index) => (
+              <button
+                key={chapter.id}
+                className={`chapter-dot ${activeChapter === chapter.id ? 'active' : ''}`}
+                onClick={() => scrollToChapter(chapter.id)}
+                title={chapter.title}
+              >
+                <span className="dot-number">{index + 1}</span>
+                <span className="dot-title">{chapter.title}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
 
+      {/* STORY VIEW */}
+      {activeView === 'story' && (
+        <>
       {/* HERO */}
       <section className="hero-split">
         <div className="hero-image">
@@ -289,6 +321,141 @@ export default function Home() {
           <a href="https://www.linkedin.com/in/pancic/" target="_blank" className="btn">{t.footer.linkedin}</a>
         </div>
       </footer>
+        </>
+      )}
+
+      {/* PORTFOLIO VIEW */}
+      {activeView === 'portfolio' && (
+        <>
+          {/* Portfolio Hero */}
+          <section className="portfolio-hero">
+            <div className="portfolio-hero-content">
+              <h1>{pt.hero.title}</h1>
+              <p className="portfolio-tagline">{pt.hero.subtitle}</p>
+              <p className="portfolio-description">{pt.hero.description}</p>
+              <div className="portfolio-contact-info">
+                <span>{pt.contact.phone}</span>
+                <span>·</span>
+                <a href={`mailto:${pt.contact.email}`}>{pt.contact.email}</a>
+                <span>·</span>
+                <span>Amsterdam, Netherlands</span>
+              </div>
+              <div className="hero-cta">
+                <a href="/Nevena_Pancic_CV_SE.pdf" download className="btn btn-primary">{t.hero.downloadCV}</a>
+                <a href="https://www.linkedin.com/in/pancic/" target="_blank" className="btn">LinkedIn</a>
+              </div>
+            </div>
+          </section>
+
+          {/* EXPERIENCE */}
+          <section className="portfolio-section" id="experience">
+            <h2 className="section-title">{pt.experience.title}</h2>
+            <div className="timeline">
+              {experiences.map((exp, index) => (
+                <div key={index} className="timeline-item-full">
+                  <div className="timeline-header">
+                    <div className="timeline-dot" />
+                    <span className="timeline-date">{exp.date}</span>
+                  </div>
+                  <div className="timeline-body">
+                    <h3>{exp.title}</h3>
+                    <p className="timeline-location">{exp.location}</p>
+                    <p>{exp.description}</p>
+                    {exp.images && exp.images.length > 0 && (
+                      <div className="timeline-photos">
+                        {exp.images.map((img, imgIndex) => (
+                          <img key={imgIndex} src={img} alt={`${exp.title} ${imgIndex + 1}`} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* SKILLS */}
+          <section className="portfolio-section skills-section" id="skills">
+            <h2 className="section-title">{pt.skills.title}</h2>
+            <div className="skills-grid">
+              {skillsData.map((skill, index) => (
+                <span key={index} className="skill-tag">{skill}</span>
+              ))}
+            </div>
+          </section>
+
+          {/* EDUCATION */}
+          <section className="portfolio-section" id="education">
+            <h2 className="section-title">{pt.education.title}</h2>
+            <div className="timeline">
+              {education.map((edu, index) => (
+                <div key={index} className="timeline-item-full">
+                  <div className="timeline-header">
+                    <div className="timeline-dot" />
+                    <span className="timeline-date">{edu.date}</span>
+                  </div>
+                  <div className="timeline-body">
+                    <h3>{edu.title}</h3>
+                    <p className="timeline-location">{edu.location}</p>
+                    <p>{edu.description}</p>
+                    {edu.images && edu.images.length > 0 && (
+                      <div className="timeline-photos">
+                        {edu.images.map((img, imgIndex) => (
+                          <img key={imgIndex} src={img} alt={`${edu.title} ${imgIndex + 1}`} />
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* LANGUAGES */}
+          <section className="portfolio-section languages-section" id="languages">
+            <h2 className="section-title">{pt.languages.title}</h2>
+            <div className="languages-grid">
+              {pt.languages.items.map((lang, index) => (
+                <div key={index} className="language-item">
+                  <span className="language-name">{lang.name}</span>
+                  <div className="language-dots">
+                    <span className="language-level-text">{lang.level}</span>
+                    <div className="dots-row">
+                      {[1, 2, 3, 4, 5].map((dot) => (
+                        <span
+                          key={dot}
+                          className={`lang-dot ${dot <= lang.dots ? 'filled' : ''}`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* CONTACT */}
+          <section className="portfolio-section contact-section" id="contact">
+            <h2 className="section-title">{pt.contact.title}</h2>
+            <p className="contact-intro">
+              {pt.contact.intro} <a href={`mailto:${pt.contact.email}`} className="link">{pt.contact.email}</a>
+            </p>
+            <div className="contact-links">
+              <a href="https://www.linkedin.com/in/pancic/" target="_blank" className="btn">LinkedIn</a>
+              <a href="https://github.com/nevenapancic" target="_blank" className="btn">GitHub</a>
+              <a href="/Nevena_Pancic_CV_SE.pdf" download className="btn">{t.hero.downloadCV}</a>
+            </div>
+          </section>
+
+          {/* Portfolio Footer */}
+          <footer className="footer">
+            <div className="name">Neve</div>
+            <img src="/images/dog zoran.png" alt="Zoran the rescue dog" className="footer-dog" />
+            <p>{t.footer.zoranNote}</p>
+            <p>{t.footer.xoxo}</p>
+          </footer>
+        </>
+      )}
     </main>
   )
 }
