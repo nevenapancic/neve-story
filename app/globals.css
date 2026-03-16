@@ -515,7 +515,7 @@ body {
 /* Top Navigation */
 .top-nav {
   position: fixed;
-  top: 20px;
+  top: 25px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1001;
@@ -553,7 +553,7 @@ body {
 /* Language Toggle */
 .lang-toggle {
   position: fixed;
-  top: 20px;
+  top: 25px;
   right: 20px;
   z-index: 1001;
   background: rgba(255, 255, 255, 0.95);
@@ -732,8 +732,12 @@ body {
   }
 
   .hero-image {
-    height: 40vh;
-    min-height: 300px;
+    height: 55vh;
+    min-height: 380px;
+  }
+
+  .hero-image img {
+    object-position: center 35%;
   }
 
   .hero-cta {
@@ -745,13 +749,21 @@ body {
   }
 
   .top-nav {
-    padding: 4px;
+    padding: 3px;
+    top: 20px;
   }
 
   .nav-tab {
-    padding: 10px 18px;
-    font-size: 0.7rem;
+    padding: 8px 12px;
+    font-size: 0.65rem;
     letter-spacing: 1px;
+  }
+
+  .lang-toggle {
+    top: 20px;
+    right: 15px;
+    padding: 8px 12px;
+    font-size: 0.65rem;
   }
 }
 
@@ -1157,5 +1169,23 @@ body {
 
   .timeline-photos img {
     height: 120px;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 380px) {
+  .top-nav {
+    padding: 2px;
+  }
+
+  .nav-tab {
+    padding: 7px 10px;
+    font-size: 0.6rem;
+    letter-spacing: 0.5px;
+  }
+
+  .lang-toggle {
+    padding: 6px 10px;
+    font-size: 0.6rem;
   }
 }
