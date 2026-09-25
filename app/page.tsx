@@ -292,14 +292,15 @@ export default function Home() {
         </div>
       </div>
 
-      {/* WHAT NOW */}
-      <div className="chapter-split reverse" id="what-now">
+      {/* FULL CIRCLE */}
+      <div className="chapter-split reverse" id="full-circle">
         <div className="chapter-image">
           <img src="/images/Screenshot 2026-03-13 at 07.51.40.png" alt="Rome Half Marathon" />
         </div>
         <div className="chapter-content">
-          <h2>{t.whatNow.title}</h2>
-          <p>{t.whatNow.p1}</p>
+          <h2>{t.fullCircle.title}</h2>
+          <p>{t.fullCircle.p1}</p>
+          <p>{t.fullCircle.p2}</p>
         </div>
       </div>
 
