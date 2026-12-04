@@ -431,7 +431,7 @@ export const teaching = [
   {
     role: 'Teaching Assistant / Educator',
     org: 'Le Wagon · Amsterdam, Barcelona, King’s College London',
-    period: 'Mar – Jul 2024',
+    period: 'Mar 2024 – present',
     text: 'Taught programming, Ruby, JavaScript, databases and software development. Supported students with object-oriented programming, Ruby on Rails and MVC architecture.',
   },
 ];
@@ -513,7 +513,7 @@ export const about = {
     },
     {
       title: 'Nine weeks of code',
-      text: 'In 2024 I did a nine-week software engineering bootcamp at Le Wagon, then stayed to teach it in Amsterdam, Barcelona and at King’s College London. After that came two years building real-time systems at Miyagami.',
+      text: 'In 2024 I did a nine-week software engineering bootcamp at Le Wagon, then stayed on to teach it in Amsterdam, Barcelona and at King’s College London, and I still teach at Le Wagon today. Alongside that came two years building real-time systems at Miyagami.',
     },
     {
       title: 'Full circle',
