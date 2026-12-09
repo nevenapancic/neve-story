@@ -47,10 +47,10 @@ export const hero = {
 export const glance = [
   { label: 'Education', value: 'BSc Biology (Ecology), University of Belgrade · MSc Environment & Resource Management, VU Amsterdam', href: '#education' },
   { label: 'Freshwater', value: 'Biological monitoring at the Serbian Environmental Protection Agency: macroinvertebrates, phytoplankton, diatoms', href: '#research-sepa' },
-  { label: 'Lab & field ecology', value: 'Epizoic diatom research in the Deliblato Sands reserve: 72 taxa recorded by DIC microscopy', href: '#research-diatoms' },
+  { label: 'BSc thesis', value: 'Epizoic diatoms on green frogs in the Deliblato Sands reserve: 72 taxa recorded by DIC microscopy', href: '#research-diatoms' },
   { label: 'Independent fieldwork', value: '17 face-to-face farmer interviews in Western Serbia, analysed in R (Wilcoxon rank-sum)', href: '#research-loznica' },
-  { label: 'Engineering', value: 'Software Developer at CarbonLeap, building software for transport decarbonization', href: '#software' },
-  { label: 'Teaching', value: 'Biology teacher in Belgrade; programming educator in Amsterdam, Barcelona and London', href: '#teaching' },
+  { label: 'Engineering', value: 'Software Engineer at CarbonLeap, building software for transport decarbonization', href: '#software' },
+  { label: 'Teaching', value: 'Biology teacher in Belgrade; programming teacher in Amsterdam, Barcelona and London', href: '#teaching' },
 ] as const;
 
 export type Discipline = 'ecology' | 'teaching' | 'software';
@@ -64,13 +64,13 @@ export const disciplineLabel: Record<Discipline, string> = {
 /** Stations along the "transect", oldest first. */
 export const transect: { year: string; title: string; place: string; discipline: Discipline }[] = [
   { year: '2016', title: 'BSc Biology, ecology module', place: 'University of Belgrade', discipline: 'ecology' },
-  { year: '2019', title: 'Diatoms on green frog skin', place: 'Deliblato Sands', discipline: 'ecology' },
+  { year: '2019', title: 'BSc thesis: diatoms on frog skin', place: 'Deliblato Sands', discipline: 'ecology' },
   { year: '2020', title: 'Freshwater biological monitoring', place: 'Serbian Environmental Protection Agency', discipline: 'ecology' },
   { year: '2021', title: 'High-school biology teacher', place: 'XIV Belgrade Grammar School', discipline: 'teaching' },
   { year: '2021', title: 'MSc Environment & Resource Management', place: 'Vrije Universiteit Amsterdam', discipline: 'ecology' },
   { year: '2022', title: 'Field research with 17 farmers', place: 'Loznica, Western Serbia', discipline: 'ecology' },
   { year: '2024', title: 'AI Software Engineering bootcamp, then teaching it', place: 'Le Wagon', discipline: 'teaching' },
-  { year: '2024', title: 'Software developer', place: 'Miyagami', discipline: 'software' },
+  { year: '2024', title: 'Full-stack software engineer', place: 'Miyagami', discipline: 'software' },
   { year: '2026', title: 'Software for decarbonization', place: 'CarbonLeap', discipline: 'software' },
 ];
 
@@ -153,7 +153,7 @@ export const research: { intro: string; cases: CaseStudy[] } = {
     {
       id: 'research-diatoms',
       number: '02',
-      kicker: 'Ecology · Field sampling · Microscopy',
+      kicker: 'BSc thesis · Field sampling · Microscopy',
       title: 'Diatoms on green frog skin',
       standfirst:
         'Which microscopic algae live on the highly mucous skin of green frogs (*Pelophylax esculentus* complex) in Serbia?',
@@ -161,7 +161,7 @@ export const research: { intro: string; cases: CaseStudy[] } = {
         { label: 'Institution', value: 'Faculty of Biology, University of Belgrade' },
         { label: 'Supervisor', value: 'Dr. Jelena Krizmanić' },
         { label: 'Year', value: '2019' },
-        { label: 'Type', value: 'Undergraduate research paper, part of a broader departmental study' },
+        { label: 'Type', value: 'BSc thesis, part of a broader departmental study on epizoic diatoms' },
         { label: 'Site', value: 'Special Nature Reserve Deliblato Sands (Stevanove ravnice), north-east Serbia' },
       ],
       methods: ['Field sampling', 'Chemical oxidation (HCl, KMnO₄)', 'Centrifugation', 'Permanent slides in Naphrax®', 'DIC microscopy', 'Taxonomic identification'],
@@ -321,7 +321,7 @@ export const practice = [
 export const software = {
   intro:
     'At CarbonLeap, a climate-tech company in Amsterdam, I build software for decarbonization. The work is scientific bookkeeping as much as engineering: I sit with domain experts, learn how they think, and translate complex requirements into reliable software.',
-  employer: { role: 'Software Developer', org: 'CarbonLeap', place: 'Amsterdam', period: 'June 2026 – present' },
+  employer: { role: 'Software Engineer', org: 'CarbonLeap', place: 'Amsterdam', period: 'June 2026 – present' },
   products: [
     {
       name: 'CarbonBank',
@@ -357,7 +357,7 @@ export const software = {
   ],
   earlier: [
     {
-      role: 'Software Developer',
+      role: 'Full-Stack Software Engineer',
       org: 'Miyagami',
       place: 'Amsterdam',
       period: 'Aug 2024 – May 2026',
@@ -407,7 +407,7 @@ export const education = [
     period: 'October 2016 – July 2020',
     facts: ['240 ECTS', 'Average grade 9.36 / 10'],
     detail:
-      'Four years of organismal and ecological biology, with laboratory practicals and ecological field work.',
+      'Thesis: “Diatoms on the highly mucous skin of green frogs (*Pelophylax esculentus* complex) in Serbia” (2019). Supervised by Dr. Jelena Krizmanić.',
     courses: ['Algology and algology practicum', 'Morphology and systematics of invertebrates', 'Hydroecology', 'Fundamentals of Ecology', 'Population Ecology of Plants', 'Biostatistics', 'Field work in ecology', 'Environmental Protection'],
     photo: { src: '/media/life/belgrade-diploma.webp', width: 900, height: 879, alt: 'Nevena balancing a University of Belgrade diploma tube on her head and smiling.', caption: 'University of Belgrade, diploma secured (and balanced).' },
   },
@@ -429,10 +429,10 @@ export const teaching = [
     text: 'Taught biology and communicated complex scientific concepts to secondary-school students, with an engaging and practical approach to science education.',
   },
   {
-    role: 'Teaching Assistant / Educator',
+    role: 'Programming Teacher',
     org: 'Le Wagon · Amsterdam, Barcelona, King’s College London',
     period: 'Mar 2024 – present',
-    text: 'Taught programming, Ruby, JavaScript, databases and software development. Supported students with object-oriented programming, Ruby on Rails and MVC architecture.',
+    text: 'Teach programming, databases and web development to adult career changers, including object-oriented programming, Ruby on Rails and MVC architecture. Promoted from teaching assistant to teacher within four months.',
   },
 ];
 

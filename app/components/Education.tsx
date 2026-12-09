@@ -1,5 +1,6 @@
 import { education, teaching } from '../content';
 import Figure from './Figure';
+import Rich from './Rich';
 import SectionHead from './SectionHead';
 
 const leWagonPhoto = {
@@ -37,7 +38,9 @@ export default function Education() {
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-                <p className="degree-detail">{e.detail}</p>
+                <p className="degree-detail">
+                  <Rich text={e.detail} />
+                </p>
                 {e.courses.length > 0 && (
                   <p className="degree-courses">
                     <span className="meta-label">Relevant coursework</span>
