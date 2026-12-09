@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import VisitAnalytics from './components/VisitAnalytics';
 import './globals.css';
 
 const serif = Newsreader({
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <VisitAnalytics />
       </body>
     </html>
   );
